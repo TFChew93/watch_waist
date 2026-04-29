@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAIST — Premium Watch Straps</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FAFAF8;
+            color: #1A1A1A;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(250,250,248,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+        .navbar .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 40px;
+        }
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700; letter-spacing: 4px;
+            color: #1A1A1A;
+        }
+        .navbar .logo span { color: #B8935A; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            font-size: 0.82rem; font-weight: 500; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #555;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: #B8935A; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: #1A1A1A; transition: 0.3s; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 120px 40px 80px;
+            background: linear-gradient(160deg, #FAFAF8 0%, #F0EDE6 100%);
+            position: relative;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 1px; height: 80px; background: linear-gradient(to bottom, transparent, #B8935A);
+        }
+        .hero-content { max-width: 700px; }
+        .hero-tag {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 4px;
+            text-transform: uppercase; color: #B8935A; margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem; font-weight: 600; line-height: 1.15;
+            color: #1A1A1A; margin-bottom: 24px;
+        }
+        .hero p {
+            font-size: 1.05rem; color: #777; max-width: 480px;
+            margin: 0 auto 40px; font-weight: 300; line-height: 1.8;
+        }
+        .btn {
+            display: inline-block; padding: 14px 42px;
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; border: 2px solid #1A1A1A;
+            color: #1A1A1A; background: transparent;
+            cursor: pointer; transition: all 0.35s ease;
+        }
+        .btn:hover { background: #1A1A1A; color: #FAFAF8; }
+        .btn-gold { border-color: #B8935A; color: #B8935A; }
+        .btn-gold:hover { background: #B8935A; color: #fff; }
+        .btn-solid { background: #1A1A1A; color: #FAFAF8; }
+        .btn-solid:hover { background: #333; }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 100px 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .section-tag {
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 4px;
+            text-transform: uppercase; color: #B8935A; margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem; font-weight: 600; margin-bottom: 20px;
+        }
+        .section-text {
+            font-size: 1rem; color: #777; max-width: 560px; line-height: 1.85;
+            font-weight: 300;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+            align-items: center; margin-top: 60px;
+        }
+        .about-visual {
+            width: 100%; aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #E8E2D8 0%, #D4C9B8 100%);
+            border-radius: 4px; position: relative; overflow: hidden;
+        }
+        .about-visual::after {
+            content: '⌚'; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%,-50%); font-size: 6rem; opacity: 0.15;
+        }
+        .about-features { display: flex; flex-direction: column; gap: 28px; margin-top: 36px; }
+        .about-feature { display: flex; gap: 16px; align-items: flex-start; }
+        .about-feature .icon {
+            width: 40px; height: 40px; min-width: 40px;
+            background: #F0EDE6; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #B8935A;
+        }
+        .about-feature h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+        .about-feature p { font-size: 0.85rem; color: #888; font-weight: 300; }
+
+        /* ===== COLLECTION ===== */
+        .collection-bg { background: #F5F3EE; }
+        .collection-inner { max-width: 1200px; margin: 0 auto; padding: 100px 40px; }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 30px; margin-top: 50px;
+        }
+        .product-card {
+            background: #fff; border-radius: 6px;
+            overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+        .product-img {
+            width: 100%; aspect-ratio: 1; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .product-img .strap-visual {
+            width: 60%; height: 70%; border-radius: 8px; transition: background 0.3s;
+        }
+        .product-info { padding: 24px; }
+        .product-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+        .product-info .price { font-size: 0.9rem; color: #B8935A; font-weight: 500; }
+        .product-info .material { font-size: 0.78rem; color: #999; margin-top: 4px; }
+
+        /* ===== CUSTOMIZER ===== */
+        .customizer { max-width: 1200px; margin: 0 auto; padding: 100px 40px; }
+        .customizer-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+            margin-top: 50px; align-items: start;
+        }
+        .preview-box {
+            background: linear-gradient(145deg, #F5F3EE, #EDEAD8);
+            border-radius: 8px; aspect-ratio: 1;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .preview-strap {
+            position: relative;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .strap-top, .strap-bottom {
+            width: 70px; border-radius: 6px;
+            transition: all 0.5s ease;
+        }
+        .strap-top { height: 120px; border-radius: 6px 6px 2px 2px; }
+        .strap-bottom { height: 140px; border-radius: 2px 2px 6px 6px; }
+        .strap-buckle {
+            width: 82px; height: 28px;
+            border: 3px solid #B8935A;
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.5s ease; background: rgba(255,255,255,0.3);
+        }
+        .buckle-pin {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #B8935A; transition: all 0.5s ease;
+        }
+        .strap-holes {
+            position: absolute; right: -2px; bottom: 30px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .strap-hole {
+            width: 6px; height: 6px; border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.15);
+        }
+        .preview-price-tag {
+            position: absolute; bottom: 24px; right: 24px;
+            background: #1A1A1A; color: #fff; padding: 10px 20px;
+            border-radius: 4px; font-size: 1.1rem; font-weight: 600;
+        }
+        .preview-label {
+            position: absolute; top: 24px; left: 24px;
+            font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+            color: #999; font-weight: 500;
+        }
+
+        /* Options Panel */
+        .options-panel { display: flex; flex-direction: column; gap: 36px; }
+        .option-group h4 {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; color: #999; margin-bottom: 14px;
+        }
+        .option-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        .opt-btn {
+            padding: 10px 22px; border: 1.5px solid #DDD;
+            background: #fff; border-radius: 4px; font-size: 0.82rem;
+            font-weight: 500; cursor: pointer; transition: all 0.25s ease;
+            font-family: 'Inter', sans-serif; color: #555;
+        }
+        .opt-btn:hover { border-color: #B8935A; color: #B8935A; }
+        .opt-btn.active { border-color: #1A1A1A; background: #1A1A1A; color: #fff; }
+
+        /* Color swatches */
+        .color-swatches { display: flex; gap: 12px; flex-wrap: wrap; }
+        .swatch {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 2px solid transparent; cursor: pointer;
+            transition: all 0.25s ease; position: relative;
+        }
+        .swatch:hover { transform: scale(1.1); }
+        .swatch.active { border-color: #1A1A1A; box-shadow: 0 0 0 2px #FAFAF8, 0 0 0 4px #1A1A1A; }
+
+        .summary-box {
+            background: #F5F3EE; border-radius: 6px; padding: 28px;
+            margin-top: 8px;
+        }
+        .summary-row {
+            display: flex; justify-content: space-between;
+            padding: 8px 0; font-size: 0.88rem; color: #666;
+        }
+        .summary-row span:last-child { font-weight: 500; color: #1A1A1A; }
+        .summary-total {
+            display: flex; justify-content: space-between;
+            padding: 14px 0 0; margin-top: 10px;
+            border-top: 1px solid #DDD;
+            font-size: 1.1rem; font-weight: 600;
+        }
+        .summary-total span:last-child { color: #B8935A; }
+        .add-cart-btn {
+            width: 100%; margin-top: 24px; padding: 16px;
+            background: #1A1A1A; color: #fff; border: none;
+            font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; cursor: pointer;
+            transition: background 0.3s; font-family: 'Inter', sans-serif;
+            border-radius: 4px;
+        }
+        .add-cart-btn:hover { background: #B8935A; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1A1A1A; color: #fff; padding: 80px 40px 40px;
+        }
+        .footer-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+        }
+        .footer .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; font-weight: 700; letter-spacing: 4px;
+            margin-bottom: 16px;
+        }
+        .footer .logo span { color: #B8935A; }
+        .footer p { font-size: 0.85rem; color: #888; line-height: 1.7; font-weight: 300; }
+        .footer h4 {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; color: #B8935A; margin-bottom: 20px;
+        }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul a { font-size: 0.85rem; color: #888; transition: color 0.3s; font-weight: 300; }
+        .footer ul a:hover { color: #B8935A; }
+        .footer-bottom {
+            max-width: 1200px; margin: 60px auto 0; padding-top: 30px;
+            border-top: 1px solid #333;
+            display: flex; justify-content: space-between;
+            font-size: 0.78rem; color: #666;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.6rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .products-grid { grid-template-columns: 1fr 1fr; }
+            .customizer-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .navbar .nav-inner { padding: 14px 20px; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background: rgba(250,250,248,0.98); padding: 20px 40px;
+                border-bottom: 1px solid rgba(0,0,0,0.06);
+            }
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 100px 20px 60px; }
+            .section, .customizer, .collection-inner { padding: 60px 20px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: #1A1A1A; color: #fff; padding: 16px 32px;
+            border-radius: 6px; font-size: 0.88rem; font-weight: 500;
+            z-index: 9999; opacity: 0; transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="#hero" class="logo">WAIS<span>T</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#customize">Customize</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-content fade-up">
+        <p class="hero-tag">Handcrafted Excellence</p>
+        <h1>The Art of<br>Wearing Time</h1>
+        <p>Premium watch straps crafted from the finest materials. Designed for those who appreciate the details.</p>
+        <a href="#customize" class="btn btn-gold">Design Yours</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="about-grid">
+        <div class="about-visual fade-up"></div>
+        <div class="fade-up">
+            <p class="section-tag">Our Story</p>
+            <h2 class="section-title">Crafted with<br>Purpose</h2>
+            <p class="section-text">
+                At WAIST, we believe your watch strap is more than an accessory — it's a statement.
+                Every piece is meticulously handcrafted using premium materials sourced from the world's
+                finest tanneries and workshops.
+            </p>
+            <div class="about-features">
+                <div class="about-feature">
+                    <div class="icon">✦</div>
+                    <div>
+                        <h4>Premium Materials</h4>
+                        <p>Italian leather, Japanese canvas, Swiss-grade rubber, and surgical steel.</p>
+                    </div>
+                </div>
+                <div class="about-feature">
+                    <div class="icon">◈</div>
+                    <div>
+                        <h4>Handcrafted</h4>
+                        <p>Each strap is hand-stitched and finished by our master artisans.</p>
+                    </div>
+                </div>
+                <div class="about-feature">
+                    <div class="icon">⬡</div>
+                    <div>
+                        <h4>Custom Fit</h4>
+                        <p>Design your perfect strap with our interactive customizer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection-bg" id="collection">
+    <div class="collection-inner">
+        <div class="fade-up">
+            <p class="section-tag">The Collection</p>
+            <h2 class="section-title">Signature Pieces</h2>
+        </div>
+        <div class="products-grid">
+            <div class="product-card fade-up">
+                <div class="product-img" style="background:#F0EDE6;">
+                    <div class="strap-visual" style="background:linear-gradient(135deg,#5C3A1E,#8B6239); border-radius:8px;"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Classic Leather</h3>
+                    <p class="price">$89</p>
+                    <p class="material">Italian Vegetable-Tanned Leather</p>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <div class="product-img" style="background:#EBE8E0;">
+                    <div class="strap-visual" style="background:linear-gradient(135deg,#4A5043,#6B7A62); border-radius:8px;"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Field Canvas</h3>
+                    <p class="price">$69</p>
+                    <p class="material">Waxed Japanese Canvas</p>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <div class="product-img" style="background:#E8E5DF;">
+                    <div class="strap-visual" style="background:linear-gradient(135deg,#2C2C2C,#4A4A4A); border-radius:8px;"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Sport Rubber</h3>
+                    <p class="price">$59</p>
+                    <p class="material">FKM Fluoroelastomer Rubber</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOMIZER -->
+<section class="customizer" id="customize">
+    <div class="fade-up">
+        <p class="section-tag">Make It Yours</p>
+        <h2 class="section-title">Custom Studio</h2>
+        <p class="section-text">Design a strap that's uniquely yours. Choose your material, color, buckle, and size — watch the preview update in real time.</p>
+    </div>
+    <div class="customizer-grid">
+        <!-- Preview -->
+        <div class="preview-box fade-up">
+            <span class="preview-label">Live Preview</span>
+            <div class="preview-strap">
+                <div class="strap-top" id="strapTop"></div>
+                <div class="strap-buckle" id="strapBuckle">
+                    <div class="buckle-pin" id="bucklePinEl"></div>
+                </div>
+                <div class="strap-bottom" id="strapBottom">
+                    <div class="strap-holes">
+                        <div class="strap-hole"></div>
+                        <div class="strap-hole"></div>
+                        <div class="strap-hole"></div>
+                        <div class="strap-hole"></div>
+                        <div class="strap-hole"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-price-tag" id="previewPrice">$89</div>
+        </div>
+        <!-- Options -->
+        <div class="options-panel fade-up">
+            <!-- Material -->
+            <div class="option-group">
+                <h4>Material</h4>
+                <div class="option-buttons" id="materialBtns">
+                    <button class="opt-btn active" data-value="leather" onclick="setMaterial(this)">Leather</button>
+                    <button class="opt-btn" data-value="canvas" onclick="setMaterial(this)">Canvas</button>
+                    <button class="opt-btn" data-value="rubber" onclick="setMaterial(this)">Rubber</button>
+                    <button class="opt-btn" data-value="metal" onclick="setMaterial(this)">Metal</button>
+                </div>
+            </div>
+            <!-- Color -->
+            <div class="option-group">
+                <h4>Color</h4>
+                <div class="color-swatches" id="colorSwatches">
+                    <div class="swatch active" style="background:#5C3A1E;" data-color="#5C3A1E" data-name="Cognac" onclick="setColor(this)"></div>
+                    <div class="swatch" style="background:#1A1A1A;" data-color="#1A1A1A" data-name="Black" onclick="setColor(this)"></div>
+                    <div class="swatch" style="background:#C4A77D;" data-color="#C4A77D" data-name="Tan" onclick="setColor(this)"></div>
+                    <div class="swatch" style="background:#8B2323;" data-color="#8B2323" data-name="Burgundy" onclick="setColor(this)"></div>
+                    <div class="swatch" style="background:#3B5249;" data-color="#3B5249" data-name="Forest" onclick="setColor(this)"></div>
+                    <div class="swatch" style="background:#3A3D5C;" data-color="#3A3D5C" data-name="Navy" onclick="setColor(this)"></div>
+                </div>
+            </div>
+            <!-- Buckle -->
+            <div class="option-group">
+                <h4>Buckle</h4>
+                <div class="option-buttons" id="buckleBtns">
+                    <button class="opt-btn active" data-value="classic" onclick="setBuckle(this)">Classic</button>
+                    <button class="opt-btn" data-value="deployant" onclick="setBuckle(this)">Deployant</button>
+                    <button class="opt-btn" data-value="pin" onclick="setBuckle(this)">Pin</button>
+                </div>
+            </div>
+            <!-- Size -->
+            <div class="option-group">
+                <h4>Size</h4>
+                <div class="option-buttons" id="sizeBtns">
+                    <button class="opt-btn" data-value="small" onclick="setSize(this)">Small (18mm)</button>
+                    <button class="opt-btn active" data-value="medium" onclick="setSize(this)">Medium (20mm)</button>
+                    <button class="opt-btn" data-value="large" onclick="setSize(this)">Large (22mm)</button>
+                </div>
+            </div>
+            <!-- Summary -->
+            <div class="summary-box">
+                <div class="summary-row"><span>Material</span><span id="sumMaterial">Leather</span></div>
+                <div class="summary-row"><span>Color</span><span id="sumColor">Cognac</span></div>
+                <div class="summary-row"><span>Buckle</span><span id="sumBuckle">Classic</span></div>
+                <div class="summary-row"><span>Size</span><span id="sumSize">Medium (20mm)</span></div>
+                <div class="summary-total"><span>Total</span><span id="sumTotal">$89</span></div>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+    <div class="footer-inner">
+        <div>
+            <div class="logo">WAIS<span>T</span></div>
+            <p>Premium watch straps handcrafted for those who value the finer details of time.</p>
+        </div>
+        <div>
+            <h4>Shop</h4>
+            <ul>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#customize">Customize</a></li>
+                <li><a href="#">Gift Cards</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#">Journal</a></li>
+                <li><a href="#">Sustainability</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Shipping</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 WAIST. All rights reserved.</span>
+        <span>Crafted with care</span>
+    </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart successfully!</div>
+
+<script>
+    // ===== State =====
+    const config = {
+        material: 'leather',
+        color: '#5C3A1E',
+        colorName: 'Cognac',
+        buckle: 'classic',
+        size: 'medium'
+    };
+
+    const prices = {
+        leather: 89, canvas: 69, rubber: 59, metal: 119,
+        classic: 0, deployant: 15, pin: 5,
+        small: 0, medium: 0, large: 5
+    };
+
+    const textures = {
+        leather: (c) => `linear-gradient(135deg, ${c}, ${lighten(c, 25)})`,
+        canvas: (c) => `repeating-linear-gradient(45deg, ${c}, ${c} 2px, ${lighten(c,10)} 2px, ${lighten(c,10)} 4px)`,
+        rubber: (c) => `linear-gradient(180deg, ${lighten(c,8)}, ${c})`,
+        metal: (c) => `linear-gradient(180deg, ${lighten(c,50)}, ${c}, ${lighten(c,30)})`
+    };
+
+    function lighten(hex, percent) {
+        const num = parseInt(hex.replace('#',''), 16);
+        const r = Math.min(255, (num >> 16) + percent);
+        const g = Math.min(255, ((num >> 8) & 0x00FF) + percent);
+        const b = Math.min(255, (num & 0x0000FF) + percent);
+        return '#' + (0x1000000 + r * 0x10000 + g * 0x100 + b).toString(16).slice(1);
+    }
+
+    function getTotal() {
+        return prices[config.material] + prices[config.buckle] + prices[config.size];
+    }
+
+    function updatePreview() {
+        const top = document.getElementById('strapTop');
+        const bottom = document.getElementById('strapBottom');
+        const buckle = document.getElementById('strapBuckle');
+        const pin = document.getElementById('bucklePinEl');
+        const bg = textures[config.material](config.color);
+
+        top.style.background = bg;
+        bottom.style.background = bg;
+
+        // Size
+        const widths = { small: 58, medium: 70, large: 82 };
+        const w = widths[config.size];
+        top.style.width = w + 'px';
+        bottom.style.width = w + 'px';
+        buckle.style.width = (w + 12) + 'px';
+
+        // Buckle styles
+        if (config.buckle === 'classic') {
+            buckle.style.borderRadius = '4px';
+            buckle.style.borderWidth = '3px';
+            pin.style.display = 'block';
+            pin.style.borderRadius = '50%';
+            pin.style.width = '8px';
+            pin.style.height = '8px';
+        } else if (config.buckle === 'deployant') {
+            buckle.style.borderRadius = '12px';
+            buckle.style.borderWidth = '3px';
+            pin.style.display = 'block';
+            pin.style.borderRadius = '2px';
+            pin.style.width = '20px';
+            pin.style.height = '4px';
+        } else {
+            buckle.style.borderRadius = '4px';
+            buckle.style.borderWidth = '2px';
+            pin.style.display = 'block';
+            pin.style.borderRadius = '50%';
+            pin.style.width = '6px';
+            pin.style.height = '14px';
+        }
+
+        // Price
+        const total = getTotal();
+        document.getElementById('previewPrice').textContent = '$' + total;
+        document.getElementById('sumTotal').textContent = '$' + total;
+    }
+
+    function setActive(container, btn) {
+        container.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function setMaterial(btn) {
+        setActive(btn.parentElement, btn);
+        config.material = btn.dataset.value;
+        document.getElementById('sumMaterial').textContent = btn.textContent;
+        updatePreview();
+    }
+
+    function setColor(swatch) {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+        config.color = swatch.dataset.color;
+        config.colorName = swatch.dataset.name;
+        document.getElementById('sumColor').textContent = swatch.dataset.name;
+        updatePreview();
+    }
+
+    function setBuckle(btn) {
+        setActive(btn.parentElement, btn);
+        config.buckle = btn.dataset.value;
+        document.getElementById('sumBuckle').textContent = btn.textContent;
+        updatePreview();
+    }
+
+    function setSize(btn) {
+        setActive(btn.parentElement, btn);
+        config.size = btn.dataset.value;
+        document.getElementById('sumSize').textContent = btn.textContent;
+        updatePreview();
+    }
+
+    function addToCart() {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // ===== Mobile Nav =====
+    function toggleNav() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // ===== Scroll Animations =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ===== Init =====
+    updatePreview();
+</script>
+</body>
+</html>
